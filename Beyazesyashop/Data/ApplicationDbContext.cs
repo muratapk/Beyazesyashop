@@ -1,6 +1,6 @@
-﻿using System.Reflection.Emit;
-using Beyazesyashop.Models;
-
+﻿using Beyazesyashop.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 namespace Beyazesyashop.Data
 {
     public class ApplicationDbContext: IdentityDbContext<ApplicationUser,
