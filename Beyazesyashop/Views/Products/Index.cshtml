@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <h1>Index</h1>
@@ -36,27 +37,14 @@
             <th>
                 @Html.DisplayNameFor(model => model.CategoryId)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category)
-            </th>
+          
             <th>
                 @Html.DisplayNameFor(model => model.BrandId)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Brand)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ProductImages)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Specifications)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Reviews)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Favorites)
-            </th>
+            
+                     
+            
+          
             <th>
                 @Html.DisplayNameFor(model => model.IsActive)
             </th>
@@ -91,29 +79,16 @@
                 @Html.DisplayFor(model => item.SKU)
             </td>
             <td>
-                @Html.DisplayFor(model => item.CategoryId)
+                @Html.DisplayFor(model => item.Category.CategoryName)
             </td>
+           
             <td>
-                @Html.DisplayFor(model => item.Category)
+                @Html.DisplayFor(model => item.Brand.BrandName)
             </td>
-            <td>
-                @Html.DisplayFor(model => item.BrandId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Brand)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.ProductImages)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Specifications)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Reviews)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Favorites)
-            </td>
+           
+                    
+           
+           
             <td>
                 @Html.DisplayFor(model => item.IsActive)
             </td>

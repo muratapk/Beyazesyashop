@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <h1>Index</h1>
@@ -21,9 +22,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.LogoUrl)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Products)
-            </th>
+           
             <th>
                 @Html.DisplayNameFor(model => model.IsActive)
             </th>
@@ -42,9 +41,7 @@
             <td>
                 @Html.DisplayFor(model => item.LogoUrl)
             </td>
-            <td>
-                @Html.DisplayFor(model => item.Products)
-            </td>
+          
             <td>
                 @Html.DisplayFor(model => item.IsActive)
             </td>

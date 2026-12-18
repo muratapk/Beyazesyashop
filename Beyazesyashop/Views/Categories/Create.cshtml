@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <h1>Create</h1>
@@ -21,27 +22,15 @@
 
             <div class="form-group">
                 <label asp-for="ParentCategoryId" class="control-label"></label>
-                <input asp-for="ParentCategoryId" class="form-control" />
+				<select asp-for="ParentCategoryId" class="form-control" asp-items="ViewBag.ParentCategoryId"></select>
                 <span asp-validation-for="ParentCategoryId" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="ParentCategory" class="control-label"></label>
-                <input asp-for="ParentCategory" class="form-control" />
-                <span asp-validation-for="ParentCategory" class="text-danger"></span>
-            </div>
+           
 
-            <div class="form-group">
-                <label asp-for="SubCategories" class="control-label"></label>
-                <input asp-for="SubCategories" class="form-control" />
-                <span asp-validation-for="SubCategories" class="text-danger"></span>
-            </div>
+           
 
-            <div class="form-group">
-                <label asp-for="Products" class="control-label"></label>
-                <input asp-for="Products" class="form-control" />
-                <span asp-validation-for="Products" class="text-danger"></span>
-            </div>
+           
 
             <div class="form-group">
                 <label asp-for="IsActive" class="control-label"></label>

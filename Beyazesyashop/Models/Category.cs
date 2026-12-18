@@ -11,11 +11,13 @@ namespace Beyazesyashop.Models
 
         public int? ParentCategoryId { get; set; }
 
+        [ScaffoldColumn(false)]
         public Category? ParentCategory { get; set; }
+        [ScaffoldColumn(false)]
 
         public ICollection<Category> SubCategories { get; set; }
             = new List<Category>();
-
+        [ScaffoldColumn(false)]
         public ICollection<Product> Products { get; set; }
             = new List<Product>();
 

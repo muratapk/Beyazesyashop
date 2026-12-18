@@ -48,7 +48,7 @@ public class BrandsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,BrandName,Description,LogoUrl,Products,IsActive")] Brand brand)
+    public async Task<IActionResult> Create([Bind("Id,BrandName,Description,LogoUrl,IsActive")] Brand brand)
     {
         if (ModelState.IsValid)
         {
@@ -80,7 +80,7 @@ public class BrandsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,BrandName,Description,LogoUrl,Products,IsActive")] Brand brand)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,BrandName,Description,LogoUrl,IsActive")] Brand brand)
     {
         if (id != brand.Id)
         {

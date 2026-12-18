@@ -48,7 +48,7 @@ public class ProductImagesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId,Product")] ProductImage productimage)
+    public async Task<IActionResult> Create([Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId")] ProductImage productimage)
     {
         if (ModelState.IsValid)
         {
@@ -80,7 +80,7 @@ public class ProductImagesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId,Product")] ProductImage productimage)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId")] ProductImage productimage)
     {
         if (id != productimage.Id)
         {

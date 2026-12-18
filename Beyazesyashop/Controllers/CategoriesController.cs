@@ -1,8 +1,8 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Beyazesyashop.Models;
 using Beyazesyashop.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 public class CategoriesController : Controller
 {
@@ -16,6 +16,7 @@ public class CategoriesController : Controller
     // GET: CATEGORYS
     public async Task<IActionResult> Index()    
     {
+        //_context.Categories.ToListAsync() tüm veritabanı select * from categories
         return View(await _context.Categories.ToListAsync());
     }
 
@@ -40,6 +41,7 @@ public class CategoriesController : Controller
     // GET: CATEGORYS/Create
     public IActionResult Create()
     {
+        ViewBag.ParentCategoryId = new SelectList(_context.Categories, "Id", "CategoryName");
         return View();
     }
 
@@ -48,7 +50,7 @@ public class CategoriesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,CategoryName,ParentCategoryId,ParentCategory,SubCategories,Products,IsActive")] Category category)
+    public async Task<IActionResult> Create([Bind("Id,CategoryName,ParentCategoryId,IsActive")] Category category)
     {
         if (ModelState.IsValid)
         {
@@ -72,6 +74,7 @@ public class CategoriesController : Controller
         {
             return NotFound();
         }
+        ViewBag.ParentCategoryId = new SelectList(_context.Categories, "Id", "CategoryName");
         return View(category);
     }
 
@@ -80,7 +83,7 @@ public class CategoriesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,CategoryName,ParentCategoryId,ParentCategory,SubCategories,Products,IsActive")] Category category)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,CategoryName,ParentCategoryId,IsActive")] Category category)
     {
         if (id != category.Id)
         {

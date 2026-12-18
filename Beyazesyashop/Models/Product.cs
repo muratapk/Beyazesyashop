@@ -28,22 +28,24 @@ public class Product
 
     public int CategoryId { get; set; }
 
+    [ScaffoldColumn(false)]
     public Category? Category { get; set; }
 
     public int BrandId { get; set; }
 
-    public Brand? Brand { get; set; }
+    [ScaffoldColumn(false)]
+    public virtual Brand? Brand { get; set; }
 
-    public ICollection<ProductImage> ProductImages { get; set; }
+    public virtual ICollection<ProductImage> ProductImages { get; set; }
         = new List<ProductImage>();
 
-    public ICollection<ProductSpecification> Specifications { get; set; }
+    public virtual ICollection<ProductSpecification> Specifications { get; set; }
         = new List<ProductSpecification>();
 
-    public ICollection<Review> Reviews { get; set; }
+    public virtual ICollection<Review> Reviews { get; set; }
         = new List<Review>();
 
-    public ICollection<Favorite> Favorites { get; set; }
+    public virtual ICollection<Favorite> Favorites { get; set; }
         = new List<Favorite>();
 
     public bool IsActive { get; set; } = true;

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Beyazesyashop.Models;
 using Beyazesyashop.Data;
+using Microsoft.AspNetCore.Mvc.Diagnostics;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 public class ProductsController : Controller
 {
@@ -16,7 +18,9 @@ public class ProductsController : Controller
     // GET: PRODUCTS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Products.ToListAsync());
+        return View(await _context.Products.Include(p => p.Category).Include(p => p.Brand).ToListAsync());
+        //inner join ile category ve brand tablolarınıda çekmek için include kullandım
+
     }
 
     // GET: PRODUCTS/Details/5
@@ -40,6 +44,9 @@ public class ProductsController : Controller
     // GET: PRODUCTS/Create
     public IActionResult Create()
     {
+        ViewBag.Categories =new SelectList(_context.Categories, "Id", "CategoryName");  
+        ViewBag.Brands = new SelectList(_context.Brands, "Id", "BrandName");
+        //seçim kuturu şeklinde create sayfasına gelmesini istiyorum
         return View();
     }
 
@@ -48,13 +55,26 @@ public class ProductsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,ProductName,Description,Price,DiscountPrice,StockQuantity,Barcode,SKU,CategoryId,Category,BrandId,Brand,ProductImages,Specifications,Reviews,Favorites,IsActive,CreatedDate")] Product product)
+    public async Task<IActionResult> Create([Bind("Id,ProductName,Description,Price,DiscountPrice,StockQuantity,Barcode,SKU,CategoryId,BrandId,IsActive")] Product product)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(product);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+           
+
+            try
+            {
+                _context.Add(product);
+                product.CreatedDate = DateTime.Now; // Set the CreatedDate to the current date and time
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine("Ana hata: " + ex.Message);
+                Console.WriteLine("İç hata: " + ex.InnerException?.Message);
+
+                throw;
+            }
         }
         return View(product);
     }
@@ -66,7 +86,8 @@ public class ProductsController : Controller
         {
             return NotFound();
         }
-
+        ViewBag.Categories = new SelectList(_context.Categories, "Id", "CategoryName");
+        ViewBag.Brands = new SelectList(_context.Brands, "Id", "BrandName");
         var product = await _context.Products.FindAsync(id);
         if (product == null)
         {
@@ -80,7 +101,7 @@ public class ProductsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,ProductName,Description,Price,DiscountPrice,StockQuantity,Barcode,SKU,CategoryId,Category,BrandId,Brand,ProductImages,Specifications,Reviews,Favorites,IsActive,CreatedDate")] Product product)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,ProductName,Description,Price,DiscountPrice,StockQuantity,Barcode,SKU,CategoryId,BrandId,IsActive,CreatedDate")] Product product)
     {
         if (id != product.Id)
         {
@@ -107,6 +128,10 @@ public class ProductsController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
+
+        ViewBag.Categories = new SelectList(_context.Categories, "Id", "CategoryName");
+        ViewBag.Brands = new SelectList(_context.Brands, "Id", "BrandName");
+
         return View(product);
     }
 
