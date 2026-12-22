@@ -1,7 +1,6 @@
 ﻿namespace Beyazesyashop.Models;
 using System.ComponentModel.DataAnnotations;
-
-
+using System.ComponentModel.DataAnnotations.Schema;
 
 public class ProductImage
 {
@@ -17,4 +16,6 @@ public class ProductImage
     public int ProductId { get; set; }
 
     public Product? Product { get; set; }
+    [NotMapped]
+    public IFormFile? ImageFile { get; set; }
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Beyazesyashop.Models;
 using Beyazesyashop.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 public class ProductImagesController : Controller
 {
@@ -40,6 +41,9 @@ public class ProductImagesController : Controller
     // GET: PRODUCTIMAGES/Create
     public IActionResult Create()
     {
+        ViewBag.ProductId = new SelectList(_context.Products, "Id", "Name");
+        //ürün tablosundaki Id ve Name alanlarını kullanarak bir SelectList oluşturur ve ViewBag.ProductId'ye atar.
+        //Bu, Create view'inde ürünleri seçmek için kullanılacak bir dropdown listesi sağlar.
         return View();
     }
 
@@ -48,10 +52,58 @@ public class ProductImagesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId")] ProductImage productimage)
+    public async Task<IActionResult> Create([Bind("Id,ImageUrl,IsMainImage,DisplayOrder,ProductId")] ProductImage productimage,IFormFile ImageFile)
     {
+
+        if (ImageFile != null)
+        {
+            if(ImageFile.Length > 5*1024*1024)
+            {
+                // Dosyanın boyutunu kontrol eder. Eğer dosya 5 MB'den büyükse, yükleme işlemi yapılmaz.
+                ModelState.AddModelError("ImageFile","Dosya boyutu 5 MB'den büyük olamaz.");
+                 return View();
+
+            }
+            string extension = Path.GetExtension(ImageFile.FileName).ToLowerInvariant();
+            // Dosyanın uzantısını kontrol eder.
+            // Eğer dosya uzantısı izin verilen uzantılar arasında değilse, yükleme işlemi yapılmaz.
+            string[] allowedExtensions = { ".png", ".jpg", ".jpeg",".gif" };
+            // İzin verilen dosya uzantılarını belirler.Dizi oluşturuyorum
+
+            if (!allowedExtensions.Contains(extension))
+            {
+                ModelState.AddModelError("ImageFile", "Sadece PNG, JPG ve JPEG dosyaları yüklenebilir.");
+                // Eğer dosya uzantısı izin verilen uzantılar arasında değilse,
+                // ModelState'e bir hata ekler ve Create view'ine geri döner.
+                return View();
+            }
+
+
+
+            if (!ImageFile.ContentType.StartsWith("image/"))
+            {
+                // Dosyanın türünü kontrol eder. Eğer dosya bir resim değilse, yükleme işlemi yapılmaz.
+            };
+            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/Products_Images");
+            //wwwroot/images klasörünün yolunu oluşturur. Bu klasör, yüklenen resimlerin kaydedileceği yerdir.
+            string uniqueFileName = Guid.NewGuid().ToString() + "_" + ImageFile.FileName;
+            // Yüklenen dosya için benzersiz bir dosya adı oluşturur. Bu, aynı ada sahip dosyaların üzerine yazılmasını önler.
+            string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+            // Dosyanın kaydedileceği tam yolu oluşturur.
+
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await ImageFile.CopyToAsync(stream);
+            }
+            productimage.ImageUrl = "/Products_Images/" + uniqueFileName;
+        }
         if (ModelState.IsValid)
         {
+            
             _context.Add(productimage);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
