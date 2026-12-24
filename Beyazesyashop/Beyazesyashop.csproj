@@ -22,7 +22,6 @@
 
   <ItemGroup>
     <Folder Include="Areas\Admin\Views\" />
-    <Folder Include="wwwroot\Product_Images\" />
   </ItemGroup>
 
 </Project>

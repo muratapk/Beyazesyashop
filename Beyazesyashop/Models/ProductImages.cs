@@ -6,7 +6,7 @@ public class ProductImage
 {
     public int Id { get; set; }
 
-    [Required]
+    
     public string ImageUrl { get; set; } = "";
 
     public bool IsMainImage { get; set; }
