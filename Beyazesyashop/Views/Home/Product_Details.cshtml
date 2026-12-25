@@ -25,13 +25,13 @@
                         <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
                     </div>
                     <div class="product-categories mb-4">
-                        <h4>Products Categories</h4>
+                        <h4>@Model.ProductName</h4>
                         <ul class="list-unstyled">
                             <li>
                                 <div class="categories-item">
                                     <a href="#" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>
-                                        Accessories</a>
-                                    <span>(3)</span>
+                                        @Model.Category?.CategoryName</a>
+                                    <span>(@Model.Brand?.BrandName)</span>
                                 </div>
                             </li>
                             <li>
@@ -80,13 +80,13 @@
                         </div>
                     </div>
                     <div class="featured-product mb-4">
-                        <h4 class="mb-3">Featured products</h4>
+                        <h4 class="mb-3">Ürün Özellikleri</h4>
                         <div class="featured-product-item">
                             <div class="rounded me-4" style="width: 100px; height: 100px;">
-                                <img src="img/product-3.png" class="img-fluid rounded" alt="Image">
+                                <img src="@Model.ProductImages.FirstOrDefault()?.ImageUrl" class="img-fluid rounded" alt="Image">
                             </div>
                             <div>
-                                <h6 class="mb-2">SmartPhone</h6>
+                                <h6 class="mb-2">@Model.Category?.CategoryName</h6>
                                 <div class="d-flex mb-2">
                                     <i class="fa fa-star text-secondary"></i>
                                     <i class="fa fa-star text-secondary"></i>
@@ -95,14 +95,14 @@
                                     <i class="fa fa-star"></i>
                                 </div>
                                 <div class="d-flex mb-2">
-                                    <h5 class="fw-bold me-2">2.99 $</h5>
-                                    <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
+                                    <h5 class="fw-bold me-2">@Model.Price</h5>
+                                    <h5 class="text-danger text-decoration-line-through">@Model.DiscountPrice</h5>
                                 </div>
                             </div>
                         </div>
                         <div class="featured-product-item">
                             <div class="rounded me-4" style="width: 100px; height: 100px;">
-                                <img src="img/product-4.png" class="img-fluid rounded" alt="Image">
+                                <img src="@Model.ProductImages.FirstOrDefault()?.ImageUrl" class="img-fluid rounded" alt="Image">
                             </div>
                             <div>
                                 <h6 class="mb-2">Smart Camera</h6>
@@ -231,41 +231,41 @@
                         <div class="col-xl-6">
                             <div class="single-carousel owl-carousel">
                                 <div class="single-item"
-                                    data-dot="<img class='img-fluid' src='img/product-4.png' alt=''>">
+                                 data-dot="<img class='img-fluid' src='@Model.ProductImages.ElementAtOrDefault(0)?.ImageUrl' alt=''>">
                                     <div class="single-inner bg-light rounded">
-                                        <img src="img/product-4.png" class="img-fluid rounded" alt="Image">
+                                        <img src="@Model.ProductImages.ElementAtOrDefault(0)?.ImageUrl" class="img-fluid rounded" alt="Image">
                                     </div>
                                 </div>
                                 <div class="single-item"
-                                    data-dot="<img class='img-fluid' src='img/product-5.png' alt=''>">
+                                 data-dot="<img class='img-fluid' src='@Model.ProductImages.ElementAtOrDefault(1)?.ImageUrl' alt=''>">
                                     <div class="single-inner bg-light rounded">
-                                        <img src="img/product-5.png" class="img-fluid rounded" alt="Image">
+                                        <img src="@Model.ProductImages.ElementAtOrDefault(1)?.ImageUrl" class="img-fluid rounded" alt="Image">
                                     </div>
                                 </div>
                                 <div class="single-item"
-                                    data-dot="<img class='img-fluid' src='img/product-6.png' alt=''>">
+                                 data-dot="<img class='img-fluid' src='@Model.ProductImages.ElementAtOrDefault(2)?.ImageUrl' alt=''>">
                                     <div class="single-inner bg-light rounded">
-                                        <img src="img/product-6.png" class="img-fluid rounded" alt="Image">
+                                        <img src="@Model.ProductImages.ElementAtOrDefault(2)?.ImageUrl" class="img-fluid rounded" alt="Image">
                                     </div>
                                 </div>
                                 <div class="single-item"
-                                    data-dot="<img class='img-fluid' src='img/product-7.png' alt=''>">
+                                 data-dot="<img class='img-fluid' src='@Model.ProductImages.ElementAtOrDefault(3)?.ImageUrl' alt=''>">
                                     <div class="single-inner bg-light rounded">
-                                        <img src="img/product-7.png" class="img-fluid rounded" alt="Image">
+                                        <img src="@Model.ProductImages.ElementAtOrDefault(3)?.ImageUrl" class="img-fluid rounded" alt="Image">
                                     </div>
                                 </div>
                                 <div class="single-item"
-                                    data-dot="<img class='img-fluid' src='img/product-3.png' alt=''>">
+                                 data-dot="<img class='img-fluid' src='@Model.ProductImages.ElementAtOrDefault(4)?.ImageUrl' alt=''>">
                                     <div class="single-inner bg-light rounded">
-                                        <img src="img/product-3.png" class="img-fluid rounded" alt="Image">
+                                    <img src="@Model.ProductImages.ElementAtOrDefault(4)?.ImageUrl" class="img-fluid rounded" alt="Image">
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-xl-6">
-                            <h4 class="fw-bold mb-3">Smart Camera</h4>
-                            <p class="mb-3">Category: Electronics</p>
-                            <h5 class="fw-bold mb-3">3,35 $</h5>
+                            <h4 class="fw-bold mb-3">@Model.ProductName</h4>
+                            <p class="mb-3">Kategori: @Model.Category?.CategoryName</p>
+                            <h5 class="fw-bold mb-3">@Model.Price</h5>
                             <div class="d-flex mb-4">
                                 <i class="fa fa-star text-secondary"></i>
                                 <i class="fa fa-star text-secondary"></i>

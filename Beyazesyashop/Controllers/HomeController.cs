@@ -22,16 +22,25 @@ namespace Beyazesyashop.Controllers
         {
             return View();
         }
-        public async Task<IActionResult> Product_Details(int id)
+        public async Task<IActionResult> Product_Details(int? id)
         {
             var productone = await _context.Products
      .Include(p => p.Category)
      .Include(p => p.Brand)
      .Include(p => p.ProductImages)
      .FirstOrDefaultAsync(p => p.Id == id);
-
+            //select * from products inner join categories on products.categoryid = categories.id where products.id = 1
             return View(productone);
             
+        }
+        public async Task<IActionResult>ShopList(int? id)
+        {
+            var products = await _context.Products
+                .Include(p => p.Category)
+                .Include(p => p.Brand)
+                .Include(p => p.ProductImages).Where(p=>p.Id == id)
+                .ToListAsync();
+            return View(products);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

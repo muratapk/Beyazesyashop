@@ -1,0 +1,16 @@
+﻿@model IEnumerable<Beyazesyashop.Models.Category>
+@{
+}
+<div class="nav-item dropdown">
+    <a href="#" class="nav-link active" data-bs-toggle="dropdown">
+        <span class="dropdown-toggle">Kategoriler</span>
+    </a>
+    <div class="dropdown-menu m-0">
+        @foreach(var item in Model)
+        {
+            <a asp-action="ShopList" asp-controller="Home" asp-route-Id="@item.Id" class="dropdown-item">@item.CategoryName</a>
+        }
+      
+       
+    </div>
+</div>
